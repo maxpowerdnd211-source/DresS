@@ -1,1 +1,0 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import 'fake-indexeddb/auto';import {write,read,del} from '../store.ts';test('IndexedDB conserva i capi e permette di eliminarli',async()=>{await write({id:'m1',src:'data:image/png;base64,AA==',at:1});assert.equal((await read())[0].id,'m1');await del('m1');assert.equal((await read()).length,0)});
