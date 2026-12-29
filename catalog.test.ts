@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import 'fake-indexeddb/auto';import {searchItems} from '../utils/catalog.ts';import {write,read,del,saveOutfit,getOutfits} from '../store.ts';
+test('ricerca nome, codice con zeri e categoria',()=>{const items=[{id:'a',name:'Camicia',barcode:'0012',category:'Top',src:'',at:1}];assert.equal(searchItems(items,'CAMI').length,1);assert.equal(searchItems(items,'0012').length,1);assert.equal(searchItems(items,'','Bottom').length,0)});
+test('eliminazione aggiorna riferimenti e miniature in transazione',async()=>{await write({id:'a',src:'',at:1});await write({id:'b',src:'',at:2});await saveOutfit({id:'o',items:['a','b'],thumbnail:'old',at:1});await del('a');assert.deepEqual((await getOutfits())[0].items,['b']);assert.equal((await getOutfits())[0].thumbnail,undefined);await del('b');assert.equal((await getOutfits()).length,0);await assert.rejects(saveOutfit({id:'bad',items:['missing'],at:1}))});
+
